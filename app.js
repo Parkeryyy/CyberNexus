@@ -151,7 +151,7 @@ function renderNavigation(activePage) {
 
 function renderActivityDetails() {
   const activityPage = pages.find((page) => page.id === "atividades");
-  return fetch(`./doc%20/${encodeURIComponent(activityPage.file)}`)
+  return fetch(`./doc/${encodeURIComponent(activityPage.file)}`)
     .then((response) => {
       if (!response.ok) throw new Error(`Não foi possível carregar ${activityPage.file}: ${response.status}`);
       return response.text();
@@ -170,7 +170,7 @@ async function loadPage() {
   renderSidebar();
 
   try {
-    const response = await fetch(`./doc%20/${encodeURIComponent(activePage.file)}`);
+    const response = await fetch(`./doc/${encodeURIComponent(activePage.file)}`);
     if (!response.ok) throw new Error(`Não foi possível carregar ${activePage.file}: ${response.status}`);
     const markdown = await response.text();
     const hasPageHeading = ["diagrama", "atividades", "processo"].includes(activePage.id);
